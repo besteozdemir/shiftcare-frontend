@@ -106,7 +106,6 @@ export default function ShiftsPage() {
         </button>
       </div>
 
-      <p className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">Taslak atamalar. Bu görünüm onaylı bir çalışma çizelgesi değildir.</p>
       <div role="status">{notice && <p className="mb-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-success">{notice}</p>}</div>
       {error && <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-red-50 p-3 text-sm text-danger">
         <p role="alert">{data ? 'Vardiyalar yenilenemedi. Son yüklenen veriler gösteriliyor. ' : 'Vardiyalar yüklenemedi. '}{shiftErrorMessage(error)}</p>
