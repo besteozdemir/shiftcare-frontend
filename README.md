@@ -54,6 +54,23 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-Derleme çıktısı `dist/` klasöründedir. Önizlemeden önce geliştirme sunucusunu kapat. Production derlemesinden önce hedef API için `VITE_API_BASE_URL` değerini ayarla. Statik sunucuda `/overview`, `/nurses` ve `/shifts` gibi doğrudan adreslerin açılması için SPA fallback’i `index.html` olarak yapılandır.
+Derleme çıktısı `dist/` klasöründedir. Önizlemeden önce geliştirme sunucusunu kapat.
+
+## Canlı yayın yapılandırması
+
+Netlify, [netlify.toml](netlify.toml) üzerinden Node.js 22.18.0 ile `npm run build` çalıştırır ve `dist/` klasörünü yayımlar. [SPA yönlendirme kuralı](public/_redirects) derlemede `dist/_redirects` olarak kopyalanır. Böylece `/overview`, `/nurses` ve `/shifts` doğrudan açıldığında veya yenilendiğinde `index.html` üzerinden çalışır.
+
+Production build ortamında `VITE_API_BASE_URL` değerini erişilebilir HTTPS demo API’sinin `/api/v1` ile biten tam adresine ayarla. `.env.example` yerel geliştirme değerini içerir. Vite bu değişkeni build sırasında tarayıcı paketine ekler. Değiştiğinde yeniden derle ve bağlantı bilgileri veya parola gibi sırları `VITE_` değişkenlerinde saklama. Backend’in CORS ayarında canlı frontend origin’ine izin verilmelidir.
+
+## Teslim ekran görüntüleri
+
+Ekran görüntüleri çalışan uygulamadan sentetik demo verileriyle alındı.
+
+- [Genel Bakış](docs/screenshots/01-genel-bakis.png)
+- [Personel listesi](docs/screenshots/02-personel-listesi.png)
+- [Personel ekleme formu](docs/screenshots/03-personel-ekleme.png)
+- [Aylık vardiya çizelgesi](docs/screenshots/04-aylik-vardiya-cizelgesi.png)
+- [Vardiya atama formu](docs/screenshots/05-vardiya-atama.png)
+- [Filtrelenmiş vardiya listesi](docs/screenshots/06-vardiya-listesi.png)
 
 [Proje çalışma kuralları ve belge sürümleri](AGENTS.md) · [Arayüz tasarımı](docs/ShiftCare_UI_UX_Design_v0.2.md) · [API sözleşmesi](docs/ShiftCare_API_Specification_v0.2.md) · [Test planı](docs/ShiftCare_Test_Plan_v0.2.md)

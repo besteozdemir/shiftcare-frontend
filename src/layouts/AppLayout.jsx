@@ -46,13 +46,9 @@ export default function AppLayout() {
         </nav>
       </aside>
       <div className="flex min-w-0 flex-col">
-        <header className="border-b border-line bg-surface px-5 py-4 text-sm font-semibold sm:px-8 lg:px-12">Yönetim paneli</header>
         <main id="main-content" tabIndex={-1} className={`mx-auto w-full min-w-0 flex-1 px-5 py-8 sm:px-8 lg:py-12 ${nursesPage || shiftsPage || dashboardPage ? 'max-w-[100rem] lg:px-8' : 'max-w-6xl lg:px-12'}`}>
           <Outlet />
         </main>
-        <footer className="border-t border-line px-5 py-4 text-sm text-muted sm:px-8 lg:px-12">
-          Eğitim demosu · Örnek veriler · Onaylı çalışma çizelgesi değildir
-        </footer>
       </div>
     </div>
   );
