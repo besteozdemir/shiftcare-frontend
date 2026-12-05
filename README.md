@@ -28,7 +28,7 @@ Copy-Item .env.example .env
 npm.cmd run dev
 ```
 
-Arayüz `http://localhost:5173` adresinde açılır. Genel Bakış, backend çalıştığında `GET /api/v1/health` ile gerçek bağlantı durumunu gösterir. Personel ve Vardiya sayfaları sonraki CRUD görevlerinin başlangıç ekranlarıdır.
+Arayüz `http://localhost:5173` adresinde açılır. Genel Bakış, backend çalıştığında `GET /api/v1/health` ile gerçek bağlantı durumunu gösterir. Personel sayfası gerçek API üzerinden kayıt ekleme, detay, düzenleme ve silme/pasife alma işlemlerini destekler. Vardiya sayfası başlangıç ekranıdır.
 
 | Rota | Sayfa |
 |---|---|
@@ -40,6 +40,8 @@ Arayüz `http://localhost:5173` adresinde açılır. Genel Bakış, backend çal
 ## API istemcisi
 
 `src/services/apiClient.js`, `VITE_API_BASE_URL` adresini kullanır. İstek yollarını `/health` gibi API köküne göre ver. Başarıda `{ data, status, location }` döner. `204` yanıtlarında `data` değeri `null` olur. Backend hatalarında `ApiError` üzerinden durum, hata kodu, mesaj ve varsa alan detaylarına erişilir. `signal` ile istek iptal edilebilir.
+
+Personel özetleri `/nurses?status=all` yanıtından hesaplanır. Aktiflik filtresi API üzerinden, ad-soyad araması seçili listenin üzerinde tarayıcıda çalışır. Vardiya geçmişi olan personel silme isteğinde pasife alınır ve düzenleme formundan yeniden etkinleştirilebilir. Yerel incelemede yalnızca sentetik personel verisi kullan.
 
 ## Kontroller ve production build
 
