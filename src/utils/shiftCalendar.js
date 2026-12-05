@@ -1,6 +1,9 @@
 export const monthNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const weekdayNames = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
 const monthLengths = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const istanbulFormatter = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit',
+});
 
 export function monthKey(year, month) {
   return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}`;
@@ -8,6 +11,11 @@ export function monthKey(year, month) {
 
 export function localToday(now = new Date()) {
   return `${monthKey(now.getFullYear(), now.getMonth() + 1)}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
+export function istanbulDate(now = new Date()) {
+  const parts = Object.fromEntries(istanbulFormatter.formatToParts(now).map(({ type, value }) => [type, value]));
+  return `${parts.year.padStart(4, '0')}-${parts.month}-${parts.day}`;
 }
 
 function daysInMonth(year, month) {

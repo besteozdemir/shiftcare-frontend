@@ -6,7 +6,7 @@ import ShiftCalendar from '../components/shifts/ShiftCalendar.jsx';
 import ShiftDialog from '../components/shifts/ShiftDialog.jsx';
 import ShiftList from '../components/shifts/ShiftList.jsx';
 import { useShifts } from '../hooks/useShifts.js';
-import { calendarDays, filterShifts, localToday, monthKey, monthNames, moveMonth, validShiftDate } from '../utils/shiftCalendar.js';
+import { calendarDays, filterShifts, istanbulDate, monthKey, monthNames, moveMonth, validShiftDate } from '../utils/shiftCalendar.js';
 import { shiftColors, shiftErrorMessage, shiftHours } from '../utils/shiftPresentation.js';
 
 const noFilters = { nurse: '', date: '', type: '' };
@@ -15,13 +15,13 @@ const secondary = 'min-h-11 rounded-lg border border-line bg-surface px-3 text-s
 export default function ShiftsPage() {
   const [params, setParams] = useSearchParams();
   const [filters, setFilters] = useState(noFilters);
-  const [dialog, setDialog] = useState(null);
+  const [localDialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
   const addButton = useRef(null);
   const viewButton = useRef(null);
   const trigger = useRef(null);
   const { data, error, loading, refresh } = useShifts();
-  const today = localToday();
+  const today = istanbulDate();
   const requestedMonth = params.get('month');
   const month = validShiftDate(`${requestedMonth}-01`) ? requestedMonth : today.slice(0, 7);
   const view = params.get('view') === 'list' ? 'list' : 'calendar';
@@ -29,10 +29,13 @@ export default function ShiftsPage() {
   const previous = moveMonth(month, -1);
   const next = moveMonth(month, 1);
   const days = calendarDays(month);
+  const defaultDate = today.startsWith(`${month}-`) ? today : days[0].date;
   const monthShifts = data ? filterShifts(data.shifts, month, noFilters) : [];
   const visibleFilters = { ...filters, date: filters.date.startsWith(`${month}-`) ? filters.date : '' };
   const visible = filterShifts(monthShifts, month, visibleFilters);
   const available = data?.nurses.some((nurse) => nurse.isActive) && data.types.length > 0;
+  const quickCreate = params.get('action') === 'create';
+  const dialog = localDialog ?? (quickCreate ? { mode: 'create', shiftDate: defaultDate, shiftTypeCode: '' } : null);
 
   function changeMonth(value) {
     if (value === month) return;
@@ -57,20 +60,29 @@ export default function ShiftsPage() {
     setDialog({ mode: 'create', nurseId, shiftDate, shiftTypeCode: '' });
   }
 
+  function closeDialog(destination = month) {
+    setDialog(null);
+    if (quickCreate || destination !== month) {
+      const updated = new URLSearchParams(params);
+      if (quickCreate) updated.delete('action');
+      if (destination !== month) updated.set('month', destination);
+      setParams(updated, { replace: quickCreate });
+    }
+  }
+
   function dismiss() {
     const opener = trigger.current;
-    setDialog(null);
+    closeDialog();
     requestAnimationFrame(() => (opener?.isConnected ? opener : viewButton.current)?.focus());
   }
 
   function saved(message, shift) {
+    const destination = shift ? shift.shiftDate.slice(0, 7) : month;
     if (shift) {
-      const destination = shift.shiftDate.slice(0, 7);
-      changeMonth(destination);
       if (!filterShifts([shift], destination, filters).length) setFilters(noFilters);
     }
     setNotice(message);
-    setDialog(null);
+    closeDialog(destination);
     refresh();
     requestAnimationFrame(() => (addButton.current?.disabled ? viewButton.current : addButton.current)?.focus());
   }
@@ -88,7 +100,7 @@ export default function ShiftsPage() {
       <div className="flex flex-wrap items-start justify-between gap-x-5">
         <PageHeading title="Vardiya Yönetimi" description="Manuel vardiya atamalarını çizelgede veya listede görüntüleyin ve düzenleyin." />
         <button ref={addButton} type="button" disabled={!available || Boolean(error)}
-          onClick={(event) => openCreate(undefined, today.startsWith(month) ? today : days[0].date, event.currentTarget)}
+          onClick={(event) => openCreate(undefined, defaultDate, event.currentTarget)}
           className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-50">
           <Plus size={18} aria-hidden="true" /> Vardiya ata
         </button>

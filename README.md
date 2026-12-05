@@ -28,7 +28,7 @@ Copy-Item .env.example .env
 npm.cmd run dev
 ```
 
-Arayüz `http://localhost:5173` adresinde açılır. Genel Bakış, backend çalıştığında `GET /api/v1/health` ile gerçek bağlantı durumunu gösterir. Personel sayfası gerçek API üzerinden kayıt ekleme, detay, düzenleme ve silme/pasife alma işlemlerini destekler. Vardiya sayfasında taslak atamalar aylık çizelgede ve filtrelenebilir listede görüntülenir.
+Arayüz `http://localhost:5173` adresinde açılır. Genel Bakış, API bağlantı durumunu, personel sayılarını, İstanbul saatine göre bugünkü vardiya dağılımını ve pazartesi–pazar haftalık dağılımını gösterir. Hızlı işlemler Personel ve Vardiya formlarını veya aylık çizelgeyi açar.
 
 | Rota | Sayfa |
 |---|---|
