@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { CircleCheck, LoaderCircle, Search, UserCheck, UserPlus, UserRound, UsersRound } from 'lucide-react';
 import PageHeading from '../components/PageHeading.jsx';
 import NurseDeleteDialog from '../components/nurses/NurseDeleteDialog.jsx';
@@ -11,15 +12,18 @@ const statuses = [ ['all', 'Tümü'], ['active', 'Aktif'], ['inactive', 'Pasif']
 const secondaryButton = 'min-h-11 rounded-lg border border-line px-4 text-sm font-semibold hover:bg-slate-50';
 
 export default function NursesPage() {
+  const [params, setParams] = useSearchParams();
   const [status, setStatus] = useState('all');
   const [query, setQuery] = useState('');
-  const [dialog, setDialog] = useState(null);
+  const [localDialog, setDialog] = useState(null);
   const [notice, setNotice] = useState(null);
   const createButton = useRef(null);
   const dialogTrigger = useRef(null);
   const { all, list, error, loading, refresh } = useNurses(status);
   const active = all?.filter((nurse) => nurse.isActive).length ?? 0;
   const visible = list ? searchNurses(list, query) : [];
+  const quickCreate = params.get('action') === 'create';
+  const dialog = localDialog ?? (quickCreate ? { mode: 'create' } : null);
 
   function open(mode, nurse, trigger) {
     dialogTrigger.current = trigger;
@@ -27,15 +31,24 @@ export default function NursesPage() {
     setDialog({ mode, nurse });
   }
 
+  function closeDialog() {
+    setDialog(null);
+    if (quickCreate) {
+      const next = new URLSearchParams(params);
+      next.delete('action');
+      setParams(next, { replace: true });
+    }
+  }
+
   function dismiss() {
     const trigger = dialogTrigger.current;
-    setDialog(null);
+    closeDialog();
     requestAnimationFrame(() => (trigger?.isConnected ? trigger : createButton.current)?.focus());
   }
 
   function complete(message, type = 'success') {
     setNotice({ message, type });
-    setDialog(null);
+    closeDialog();
     refresh();
     requestAnimationFrame(() => createButton.current?.focus());
   }
