@@ -11,6 +11,7 @@ const navigation = [
 export default function AppLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const nursesPage = useMatch('/nurses');
+  const shiftsPage = useMatch('/shifts');
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[16rem_minmax(0,1fr)]">
@@ -45,7 +46,7 @@ export default function AppLayout() {
       </aside>
       <div className="flex min-w-0 flex-col">
         <header className="border-b border-line bg-surface px-5 py-4 text-sm font-semibold sm:px-8 lg:px-12">Yönetim paneli</header>
-        <main id="main-content" tabIndex={-1} className={`mx-auto w-full min-w-0 flex-1 px-5 py-8 sm:px-8 lg:py-12 ${nursesPage ? 'max-w-[100rem] lg:px-8' : 'max-w-6xl lg:px-12'}`}>
+        <main id="main-content" tabIndex={-1} className={`mx-auto w-full min-w-0 flex-1 px-5 py-8 sm:px-8 lg:py-12 ${nursesPage || shiftsPage ? 'max-w-[100rem] lg:px-8' : 'max-w-6xl lg:px-12'}`}>
           <Outlet />
         </main>
         <footer className="border-t border-line px-5 py-4 text-sm text-muted sm:px-8 lg:px-12">
