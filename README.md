@@ -1,6 +1,6 @@
 # ShiftCare Frontend
 
-ShiftCare Release 0.1, hemşire kayıtlarını ve manuel vardiya atamalarını yönetmek için tasarlanan bir eğitim demosudur. Web arayüzü React, Vite, JavaScript ve Tailwind CSS kullanacak. Veri erişimi ShiftCare REST API üzerinden gerçekleşecek.
+ShiftCare Release 0.1, hemşire kayıtlarını ve manuel vardiya atamalarını yönetmek için tasarlanan bir eğitim demosudur. Frontend altyapısı React, Vite, JavaScript, Tailwind CSS, React Router ve Lucide React kullanır.
 
 ## Yerel ortam
 
@@ -18,8 +18,38 @@ Geliştirme ortamını hazırlarken repo kökünde `Copy-Item .env.example .env`
 
 Backend ayarındaki `CORS_ORIGIN`, web geliştirme adresi olan `http://localhost:5173` ile eşleşir. PowerShell’de npm sürümünü `npm.cmd --version` ile doğrula.
 
-## TK-01 teslim durumu
+## Kurulum ve çalıştırma
 
-Bu branch yerel ortam şablonunu ve tasarım belgelerini içerir. Paket manifesti, Vite başlangıcı ve tarayıcı doğrulaması TK-05 kapsamında hazırlanacak. Çalıştırma ve derleme komutları frontend başlangıcında README’ye eklenecek.
+Node.js 22.18.0 veya üzeriyle frontend repo kökünde çalıştır. `.env` dosyan zaten varsa kopyalama adımını atla.
+
+```powershell
+npm.cmd ci
+Copy-Item .env.example .env
+npm.cmd run dev
+```
+
+Arayüz `http://localhost:5173` adresinde açılır. Genel Bakış, backend çalıştığında `GET /api/v1/health` ile gerçek bağlantı durumunu gösterir. Personel ve Vardiya sayfaları sonraki CRUD görevlerinin başlangıç ekranlarıdır.
+
+| Rota | Sayfa |
+|---|---|
+| `/` | Personel’e yönlendirme |
+| `/overview` | Genel Bakış |
+| `/nurses` | Personel |
+| `/shifts` | Vardiya |
+
+## API istemcisi
+
+`src/services/apiClient.js`, `VITE_API_BASE_URL` adresini kullanır. İstek yollarını `/health` gibi API köküne göre ver. Başarıda `{ data, status, location }` döner. `204` yanıtlarında `data` değeri `null` olur. Backend hatalarında `ApiError` üzerinden durum, hata kodu, mesaj ve varsa alan detaylarına erişilir. `signal` ile istek iptal edilebilir.
+
+## Kontroller ve production build
+
+```powershell
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+npm.cmd run preview
+```
+
+Derleme çıktısı `dist/` klasöründedir. Önizlemeden önce geliştirme sunucusunu kapat. Production derlemesinden önce hedef API için `VITE_API_BASE_URL` değerini ayarla. Statik sunucuda `/overview`, `/nurses` ve `/shifts` gibi doğrudan adreslerin açılması için SPA fallback’i `index.html` olarak yapılandır.
 
 [Proje çalışma kuralları ve belge sürümleri](AGENTS.md) · [Arayüz tasarımı](docs/ShiftCare_UI_UX_Design_v0.2.md) · [API sözleşmesi](docs/ShiftCare_API_Specification_v0.2.md) · [Test planı](docs/ShiftCare_Test_Plan_v0.2.md)
