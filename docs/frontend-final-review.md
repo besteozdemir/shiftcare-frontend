@@ -1,19 +1,19 @@
 # ShiftCare Frontend Final Review — Release 0.1
 
-**Güncelleme** 08.12.2026 · **Depo** `shiftcare-frontend` · **Dal** `feature/local-storage-demo` · **Taban commit** `6e9a724` · **İlgili işler** TK-07, TK-08, TK-09 ve TK-10
+**Güncelleme** 08.12.2026 · **Depo** `shiftcare-frontend` · **Dal** `docs/final-readme` · **Taban** `origin/main` (`2d375d7`) · **İlgili işler** TK-07, TK-08, TK-09 ve TK-10
 
-**Karar.** Netlify için yayın hedefi LocalStorage kullanan statik frontend paketidir. Express ve PostgreSQL yerel API modunda kullanılır. Üretim paketlerinin ikisi de yerelde Chrome ile doğrulandı. Altı gerçek tarayıcı ekran görüntüsüyle FE-04 kapalı. Canlı site, canlı demo işlemleri ve canlı rota kontrolleri bekliyor. `main` dalına geçiş, dört eğitim projesinin ortak teslimine ertelendi. **0 Critical, 3 High, 4 Medium, 2 Low** kapanmamış bulgu var. FE-01 ertelendi. FE-02 ve FE-03 canlı doğrulamayı bekliyor.
+LocalStorage kullanan frontend Netlify’de yayında. Express ve PostgreSQL yerel API modunda kullanılıyor. Proje sahibi canlı ortamda CRUD, veri kalıcılığı, demo modu ve doğrudan rota erişimini doğruladı. Uygulama kaynakları herkese açık GitHub deposunun varsayılan `main` dalında. FE-01, FE-02 ve FE-03 kapatıldı. FE-04 daha önce altı tarayıcı ekran görüntüsüyle kapatılmıştı. Açık bulgu sayısı **0 Critical, 0 High, 4 Medium, 2 Low**. [Canlı demo](https://shiftcareonline.netlify.app) · [Frontend main](https://github.com/besteozdemir/shiftcare-frontend/tree/main)
 
 İnceleme `src/` altındaki sayfaları, bileşenleri, hook’ları, servisleri ve yardımcıları, dört test dosyasını, Vite, Tailwind ve ESLint yapılandırmasını, README’yi, Git kurallarını ve eğitim yönergesini kapsadı. Yönergenin ilk sayfası React gibi bir JavaScript kütüphanesi, CSS, dört CRUD işlemi, en az bir ekran görüntüsü, public GitHub ve canlı site bağlantısı istiyor. LocalStorage ve örnek klasör düzeni isteğe bağlı. Yönerge teslim ölçütü olarak kullanıldı. [AGENTS](../AGENTS.md) · [SRS](ShiftCare_SRS_v0.4.md) · [Product Backlog](ShiftCare_Product_Backlog_v0.2.md) · [SAD](ShiftCare_SAD_v0.2.md) · [Database Design](ShiftCare_Database_Design_v0.2.md) · [API Specification](ShiftCare_API_Specification_v0.2.md) · [UI/UX Design](ShiftCare_UI_UX_Design_v0.2.md) · [Test Plan](ShiftCare_Test_Plan_v0.2.md)
 
 ## Eğitim teslimini etkileyen bulgular
 
-| ID ve önem | Dosya ve satır | Bulgu ve etki | Çözüm önerisi |
+| ID ve önem | Dosya ve satır | Son durum | Kapanış kanıtı |
 |---|---|---|---|
-| FE-01 · High · Ertelendi | [README.md:1](../README.md#L1), [Product Backlog:151](ShiftCare_Product_Backlog_v0.2.md#L151) | Depo public. İncelenen uygulama `develop` dalında. Varsayılan `main` dalında uygulama dosyaları bulunmuyor. Kullanıcı dört eğitim projesi birlikte teslim edileceği için `main` dalına geçişi erteledi. [GitHub develop](https://github.com/besteozdemir/shiftcare-frontend/tree/develop) | Ortak teslim sırasında yetkili Git akışıyla teslim edilecek dalı veya etiketi belirle. Son bağlantıdan kaynaklara oturum açmadan erişildiğini doğrula. |
-| FE-02 · High · Açık | [.env.example](../.env.example), [netlify.toml](../netlify.toml), [README canlı yayın](../README.md#canlı-yayın-yapılandırması) | `VITE_DATA_MODE=demo` ile üretilen statik paket, yerelde API kapalıyken çalıştı. Netlify canlı URL’si ve canlı demo akışları henüz doğrulanmadı. | Yayın onayından sonra canlı adreste Demo Modu göstergesini, örnek kayıtları, CRUD’u, yenilemede kalıcılığı ve ağ kaydını doğrula. [Netlify Vite rehberi](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/) |
-| FE-03 · High · Yerel doğrulama tamamlandı, canlı kontrol açık | [src/main.jsx:9](../src/main.jsx#L9), [netlify.toml](../netlify.toml), [public/_redirects](../public/_redirects) | `/* /index.html 200` kuralı `dist/_redirects` içine birebir kopyalanıyor. Bu kuralı uygulayan yerel statik sunucuda Chrome, `/overview`, `/nurses` ve `/shifts` rotalarını doğrudan açtı ve önbelleksiz yeniledi. Netlify üzerindeki dağıtım sonucu henüz doğrulanmadı. | Yayın tamamlandığında üç rotayı canlı adreste ayrı ayrı açıp önbelleksiz yenile. [Netlify SPA dağıtımı](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/) |
-| FE-04 · High · Closed | [README teslim ekran görüntüleri](../README.md#teslim-ekran-görüntüleri), [Ekran görüntüsü klasörü](screenshots/), [Product Backlog:150](ShiftCare_Product_Backlog_v0.2.md#L150) | Proje sahibinin paylaştığı altı gerçek tarayıcı görüntüsü Genel Bakış, Personel ve Vardiya ekranlarını sentetik demo verileriyle gösteriyor. | Özgün PNG dosyaları eklendi ve README’deki altı göreli dosya bağlantısı doğrulandı. |
+| FE-01 · High · Closed | [README.md](../README.md), [Product Backlog:151](ShiftCare_Product_Backlog_v0.2.md#L151) | Frontend kaynakları varsayılan `main` dalına birleştirildi. | Oturum açmadan sorgulanan GitHub depo bilgisi deponun herkese açık olduğunu ve varsayılan dalın `main` olduğunu gösterdi. Güncel `origin/main` (`2d375d7`) uygulama kaynaklarını ve paket dosyalarını içeriyor. [GitHub main](https://github.com/besteozdemir/shiftcare-frontend/tree/main) |
+| FE-02 · High · Closed | [netlify.toml](../netlify.toml), [README canlı demo](../README.md#canlı-demo) | LocalStorage kullanan statik demo Netlify’de yayımlandı. | Proje sahibi canlı ortamda Demo Modu’nu, CRUD işlemlerini ve veri kalıcılığını doğruladı. Canlı ana sayfa HTTP 200 döndürdü. [Canlı demo](https://shiftcareonline.netlify.app) |
+| FE-03 · High · Closed | [src/main.jsx:9](../src/main.jsx#L9), [netlify.toml](../netlify.toml), [public/_redirects](../public/_redirects) | SPA yönlendirmesi canlı ortamda çalışıyor. | Proje sahibi doğrudan rota erişimini tarayıcıda doğruladı. Netlify’de `/overview`, `/nurses` ve `/shifts` adreslerine ayrı GET istekleri HTTP 200 döndürdü. |
+| FE-04 · High · Closed | [README ekran görüntüleri](../README.md#ekran-görüntüleri), [Ekran görüntüsü klasörü](screenshots/), [Product Backlog:150](ShiftCare_Product_Backlog_v0.2.md#L150) | Proje sahibinin paylaştığı altı gerçek tarayıcı görüntüsü Genel Bakış, Personel ve Vardiya ekranlarını sentetik demo verileriyle gösteriyor. | Özgün PNG dosyaları eklendi ve README’deki altı göreli dosya bağlantısı doğrulandı. |
 
 ## Sonraki geliştirmede ele alınabilecek bulgular
 
@@ -24,7 +24,7 @@
 | FE-07 · Medium | [WeeklyShifts.jsx:17](../src/components/dashboard/WeeklyShifts.jsx#L17), [WeeklyShifts.jsx:21](../src/components/dashboard/WeeklyShifts.jsx#L21) | Haftalık grafikte toplam sayı görünüyor, ancak M/U/N segmentleri gün bazında görsel olarak yalnız renkle ayrılıyor. Bir segment sıfırsa sabit sıradan türü anlamak da zorlaşıyor. Ekran okuyucu için mevcut günlük metin iyi bir alternatif sağlıyor. | Grafik yanında gün bazında M/U/N sayıları için görünür bir metin görünümü ekle veya segmentlerde renk dışı bir işaret kullan. |
 | FE-08 · Medium | [apiClient.js:16](../src/services/apiClient.js#L16), [apiClient.js:28](../src/services/apiClient.js#L28), [ShiftDialog.jsx:45](../src/components/shifts/ShiftDialog.jsx#L45), [NurseForm.jsx:39](../src/components/nurses/NurseForm.jsx#L39) | Okuma hook’ları ayrılırken istekleri iptal ediyor. Merkezi istemcide zaman aşımı yok ve yazma çağrıları sinyal taşımıyor. Bağlantı açılıp yanıt ilerlemezse uzun süre yükleniyor durumu ve kapatılamayan işlem modalı oluşabilir. | Okumalar için süre sınırı ekle. Yazma zaman aşımını sonucu belirsiz işlem olarak ele al ve otomatik tekrar göndermeden önce kullanıcıya kayıt durumunu kontrol ettir. |
 | FE-09 · Low | [eslint.config.js:17](../eslint.config.js#L17), [ModulePlaceholder.jsx:1](../src/components/ModulePlaceholder.jsx#L1) | JSX tanımlayıcıları için büyük harfle başlayan tüm değişkenler kullanılmayan değişken kontrolünün dışında. Başlangıç yer tutucu bileşeninin çağrısı kalmadı. Lint geçse de kullanılmayan büyük harfli tanımlar birikebilir. | JSX kullanımını algılayan lint ayarıyla istisnayı daralt. Çağrısız başlangıç bileşenini bakım düzenlemesinde kaldır. |
-| FE-10 · Low | [apiClient.js:35](../src/services/apiClient.js#L35), [README API istemcisi](../README.md#api-istemcisi) | API istemcisi `Location` başlığını okumaya çalışıyor, fakat yerel çapraz origin CORS yanıtında `Access-Control-Expose-Headers` görülmedi. `Location` tarayıcıda bu yüzden `null` olabilir. Mevcut akışlar dönen DTO ve HTTP durumuyla çalıştığı için yerel CRUD etkilenmiyor. | `location` alanının opsiyonel olduğunu belgeye yaz. Gelecekte bir işlev bu başlığa dayanırsa API’de `Location` başlığını açığa çıkar ve gerçek tarayıcı testi ekle. |
+| FE-10 · Low | [apiClient.js:35](../src/services/apiClient.js#L35), [API sözleşmesi](ShiftCare_API_Specification_v0.2.md#2-ortak-sözleşme) | API istemcisi `Location` başlığını okumaya çalışıyor, fakat yerel çapraz origin CORS yanıtında `Access-Control-Expose-Headers` görülmedi. `Location` tarayıcıda bu yüzden `null` olabilir. Mevcut akışlar dönen DTO ve HTTP durumuyla çalıştığı için yerel CRUD etkilenmiyor. | `location` alanının opsiyonel olduğunu belgeye yaz. Gelecekte bir işlev bu başlığa dayanırsa API’de `Location` başlığını açığa çıkar ve gerçek tarayıcı testi ekle. |
 
 ## Kod ve davranış değerlendirmesi · 06.12.2026
 
@@ -49,7 +49,7 @@ Windows, Node.js 22.18.0 ve npm 10.9.3 kullanıldı. Tarayıcı regresyonların�
 | Chrome ve gerçek API, Vardiya | Pass | Çizelge ve liste, ay geçişi, atama CRUD, filtreler, 404, pasif/uygunsuz personel, mükerrer atama ve iki yönlü dinlenme ihlali. İlk tarayıcı denemesinde yenileme sonrasında test eski DOM’u yakaladı. Yeni belgeyi bekleyen doğrulama tekrarında tüm kontroller geçti. |
 | Chrome, 1440 px ve 390 px | Pass | Üç rotada renkler, sistem yazı tipi, grid ve mobil menü. Altı CSS yanıtı `200`, Console’da hata yok. Boş hücre ikonunun kontrast farkı FE-06’da kaydedildi. |
 | `npm.cmd audit --cache .npm --json --fetch-retries=0 --fetch-timeout=10000` | Pass | npm kayıt hizmeti 0 bilinen güvenlik açığı bildirdi. |
-| Canlı site, canlı CRUD, prod CORS ve yenileme | Not Run | Doğrulanabilir canlı URL bulunamadı ve bu görevde yayın yapılmadı. FE-02 ve FE-03. |
+| Canlı site, canlı CRUD, prod CORS ve yenileme | Not Run | Bu inceleme yalnızca yerel ortamda yürütüldü. |
 
 ### Yayın hazırlığı sonrası doğrulama · 06.12.2026
 
@@ -59,7 +59,7 @@ Windows, Node.js 22.18.0 ve npm 10.9.3 kullanıldı. Tarayıcı regresyonların�
 | `_redirects` dosyasının build çıktısı | Pass | `public/_redirects` ve `dist/_redirects` SHA-256 değerleri eşleşti. Kural `/* /index.html 200`. |
 | Yerel statik production sunucusu ve Chrome | Pass | Çıktıdaki kuralı uygulayan yerel sunucuda `/overview`, `/nurses` ve `/shifts` doğrudan açılışta ve önbelleksiz yeniden yüklemede HTTP 200 döndürdü. İlgili React ekranları ve derlenmiş CSS yüklendi. Yapılandırılan gerçek test API’sinin okuma uçları da 200 döndürdü. Backend yalnız `shiftcare_test` üzerinde okuma yaptı. |
 | `VITE_API_BASE_URL` build-time doğrulaması | Pass | Ayrı production deneme derlemesinde verilen örnek HTTPS adresi JavaScript çıktısında bulundu. Yerel geliştirme API adresi bu pakete eklenmedi. Bu kontrol uzak uçla bağlantı kurmadı. |
-| Netlify yayını ve canlı API | Not Run | Sağlayıcı üzerinde deploy, canlı CRUD ve prod CORS doğrulaması bekliyor. FE-02 ve FE-03. |
+| Netlify yayını ve canlı API | Not Run | Önceki yayın planı için yapılan kontroller yerel ortamla sınırlıydı. |
 
 ### LocalStorage Demo Mode doğrulaması · 08.12.2026
 
@@ -73,7 +73,17 @@ Personel ve vardiya servisleri Vite çalışma moduna göre REST veya LocalStora
 | Chrome 158.0.8127.108 ve production demo paketi | Pass | API 3001 portunda kapalıyken sentetik ilk kayıtlar, personel ve vardiya CRUD, pasife alma ve yeniden etkinleştirme, çakışma ve dinlenme hataları, başarısız düzenlemede formun ve kaydın korunması, takvim, filtreler ve Genel Bakış doğrulandı. Üç rota doğrudan açıldı. Yenileme, boş listeler ve bozuk veri uyarısı doğrulandı. Tarayıcı ağ kaydında backend HTTP isteği görülmedi. |
 | Chrome 158.0.8127.108 ve production API paketi | Pass | Express test API’si, kimliği doğrulanan `shiftcare_test` üzerinde health 200 döndürdü. Personel ve vardiya CRUD, 409 hataları, aylık çizelge, filtre ve yenileme doğrulandı. Tarayıcıda API trafiği engellendiğinde bağlantı hatası görüldü, demo verisi oluşmadı. Test kayıtları temizlendi. |
 | Backend `npm.cmd test` ve `npm.cmd run test:db` | Pass | 29/29 backend testi ve doğrulanmış `shiftcare_test` bağlantısında 19/19 PostgreSQL testi geçti. |
-| Netlify canlı adresi, canlı demo CRUD, kalıcılık ve doğrudan rotalar | Not Run | Canlı yayın yapılmadı. FE-02 ve FE-03 açık. |
+| Netlify canlı adresi, canlı demo CRUD, kalıcılık ve doğrudan rotalar | Not Run | Bu doğrulama yerel production paketinde yapıldı. |
+
+### Canlı ortam doğrulaması · 08.12.2026
+
+Canlı tarayıcı testlerinin sonucu proje sahibinin bildirimine dayanıyor. HTTP ve GitHub erişimi ayrıca salt okunur isteklerle kontrol edildi. [Netlify canlı demo](https://shiftcareonline.netlify.app)
+
+| Kontrol | Durum | Kanıt |
+|---|---|---|
+| Demo modu, CRUD ve veri kalıcılığı | Pass | Proje sahibi üç kontrolü canlı ortamda doğruladı. |
+| Doğrudan rota erişimi | Pass | Proje sahibi erişimi canlı tarayıcıda doğruladı. Ayrı GET isteklerinde `/`, `/overview`, `/nurses` ve `/shifts` HTTP 200 döndürdü. |
+| Herkese açık frontend kaynakları | Pass | GitHub depo bilgisi `private=false` ve `default_branch=main` döndürdü. Güncel `origin/main` çalışma kaynaklarını içeriyor. [GitHub main](https://github.com/besteozdemir/shiftcare-frontend/tree/main) |
 
 ## Eğitim teslimi kontrolü
 
@@ -81,14 +91,9 @@ Personel ve vardiya servisleri Vite çalışma moduna göre REST veya LocalStora
 |---|---|
 | Modern JavaScript kütüphanesi | **Karşılandı.** React 19.3.1 ve Vite 8.4.1. [package.json:17](../package.json#L17) |
 | CSS | **Karşılandı.** Tailwind CSS 4.3.5, tarayıcı ve production build ile doğrulandı. [package.json:24](../package.json#L24) |
-| Ekleme, listeleme, güncelleme ve silme | **Yerelde karşılandı.** Personel ve vardiya işlemleri production demo ve gerçek API paketleriyle doğrulandı. Canlı demo kontrolü TK-07/TK-09’a bağlı. |
-| Public GitHub repository | **Kısmen karşılandı.** Depo public, uygulama `develop` dalında. `main` dalına geçiş ortak teslime ertelendi. FE-01. |
+| Ekleme, listeleme, güncelleme ve silme | **Karşılandı.** Yerel kontrollerin ardından proje sahibi canlı demo CRUD işlemlerini doğruladı. FE-02. |
+| Public GitHub repository | **Karşılandı.** Uygulama kaynakları herkese açık deponun `main` dalında. FE-01. |
 | En az bir proje ekran görüntüsü | **Karşılandı.** Altı gerçek tarayıcı ekran görüntüsü README’den erişilebilir. FE-04. |
-| Netlify veya muadili canlı yayın | **Doğrulanmadı.** Yapılandırma yerelde doğrulandı. FE-02 ve FE-03. |
+| Netlify veya muadili canlı yayın | **Karşılandı.** Canlı LocalStorage demosu ve doğrudan rota erişimi doğrulandı. FE-02 ve FE-03. [Netlify canlı demo](https://shiftcareonline.netlify.app) |
 
-## Teslim öncesi kalan işlemler
-
-1. TK-09’da yayın yetkisiyle Netlify’de statik demo paketini yayımla. [Netlify yapılandırması](../netlify.toml)
-2. TK-07 ve TK-10 kapanışında canlı bağlantıyla Demo Modu göstergesini, CRUD’u, filtreleri, doğrudan rota açılışını, yenileme sonrası kalıcılığı ve ağ kaydını doğrula. Ortak teslim sırasında son public GitHub ve canlı site bağlantılarını anonim oturumla aç. [Test Plan:156](ShiftCare_Test_Plan_v0.2.md#L156)
-
-Demo kodu, yayın ayarları, README ve rapor çalışma ağacında. Canlı yayın ve Git kaydı bekliyor.
+README ve bu raporun son düzenlemeleri `docs/final-readme` dalının çalışma ağacında.
