@@ -9,7 +9,7 @@ import { monthNames } from '../utils/shiftCalendar.js';
 import { shiftColors } from '../utils/shiftPresentation.js';
 
 const panel = 'min-w-0 rounded-xl border border-slate-200 bg-surface p-4 shadow-sm sm:p-5';
-const healthLabels = { loading: 'API kontrol ediliyor', error: 'API erişilemiyor' };
+const healthLabels = { loading: 'API kontrol ediliyor', error: 'API erişilemiyor', demo: 'Demo Modu' };
 
 export default function DashboardPage() {
   const health = useApiHealth();
@@ -40,7 +40,7 @@ export default function DashboardPage() {
           </time>
           {health.state !== 'ready' && (
             <span role="status" title={health.message} className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold ${health.state === 'error' ? 'bg-red-50 text-danger' : 'bg-slate-100 text-muted'}`}>
-              <Activity size={14} aria-hidden="true" /> {healthLabels[health.state]}
+              {health.state !== 'demo' && <Activity size={14} aria-hidden="true" />} {healthLabels[health.state]}
             </span>
           )}
           {health.state === 'error' && <button type="button" aria-label="API bağlantısını yeniden denetle" onClick={health.retry} className="grid size-11 place-items-center rounded-lg text-muted hover:bg-slate-100"><RefreshCw size={16} aria-hidden="true" /></button>}

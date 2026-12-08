@@ -1,6 +1,8 @@
 import { apiClient } from './apiClient.js';
+import { isDemoMode } from './dataMode.js';
+import { demoServices } from './demoServices.js';
 
-export const shiftService = {
+const apiShiftService = {
   async list(signal) {
     return (await apiClient('/shifts', { signal })).data;
   },
@@ -20,3 +22,5 @@ export const shiftService = {
     await apiClient(`/shifts/${id}`, { method: 'DELETE' });
   },
 };
+
+export const shiftService = isDemoMode ? demoServices.shifts : apiShiftService;
