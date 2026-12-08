@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { apiClient } from '../services/apiClient.js';
+import { isDemoMode } from '../services/dataMode.js';
 
 const loading = { state: 'loading', message: 'API bağlantısı kontrol ediliyor.' };
+const demo = { state: 'demo', message: 'Demo verileri bu tarayıcıda saklanır.' };
 
 export function useApiHealth() {
   const [attempt, setAttempt] = useState(0);
-  const [result, setResult] = useState(loading);
+  const [result, setResult] = useState(isDemoMode ? demo : loading);
 
   useEffect(() => {
+    if (isDemoMode) return;
     const controller = new AbortController();
     void apiClient('/health', { signal: controller.signal }).then(({ data }) => {
       if (controller.signal.aborted) return;

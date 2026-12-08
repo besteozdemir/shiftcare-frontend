@@ -1,6 +1,8 @@
 import { ApiError, apiClient } from './apiClient.js';
+import { isDemoMode } from './dataMode.js';
+import { demoServices } from './demoServices.js';
 
-export const nurseService = {
+const apiNurseService = {
   async list(status = 'all', signal) {
     const { data } = await apiClient(`/nurses?status=${encodeURIComponent(status)}`, { signal });
     return data;
@@ -28,3 +30,5 @@ export const nurseService = {
     throw new ApiError('Silme işleminin sonucu doğrulanamadı. Listeyi yenileyip kaydı kontrol edin.', { status });
   },
 };
+
+export const nurseService = isDemoMode ? demoServices.nurses : apiNurseService;

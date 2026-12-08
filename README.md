@@ -12,23 +12,42 @@ ShiftCare Release 0.1, hemşire kayıtlarını ve manuel vardiya atamalarını y
 | Vite geliştirme adresi | `http://localhost:5173` |
 | API adresi | `http://localhost:3001/api/v1` |
 
-## Ortam değişkeni
+## Çalışma modları
 
-Geliştirme ortamını hazırlarken repo kökünde `Copy-Item .env.example .env` ile yerel kopyayı oluştur. `VITE_API_BASE_URL` değeri `/api/v1` yolunu da içeren tam adresi kullanır. Vite değişkenleri tarayıcıya açıktır. Veritabanı bağlantı bilgilerini ve diğer sırları backend’in yerel yapılandırmasında tut.
+| `VITE_DATA_MODE` | Veri kaynağı |
+|---|---|
+| `api` (varsayılan) | Yerel Express API ve PostgreSQL. `VITE_API_BASE_URL`, `/api/v1` ile biten tam API adresidir. |
+| `demo` | Tarayıcı LocalStorage’ı. Personel ve vardiya işlemleri, aylık çizelge, filtreler ve Genel Bakış sunucu gerektirmeden çalışır. |
 
-Backend ayarındaki `CORS_ORIGIN`, web geliştirme adresi olan `http://localhost:5173` ile eşleşir. PowerShell’de npm sürümünü `npm.cmd --version` ile doğrula.
+Mod, Vite başlatılırken veya derlenirken seçilir. API kesintisinde arayüz bağlantı hatasını gösterir ve API modunda kalır. Vite değişkenleri tarayıcıya açıktır. Veritabanı bağlantı bilgilerini ve diğer sırları backend’in yerel yapılandırmasında tut.
 
 ## Kurulum ve çalıştırma
 
-Node.js 22.18.0 veya üzeriyle frontend repo kökünde çalıştır. `.env` dosyan zaten varsa kopyalama adımını atla.
+Node.js 22.18.0 veya üzeriyle frontend repo kökünde çalıştır.
 
 ```powershell
 npm.cmd ci
+```
+
+**API modu.** Yerel Express API’yi ve PostgreSQL’i backend README’sine göre başlat. Backend’in `CORS_ORIGIN` değeri `http://localhost:5173` ile eşleşmelidir. Aşağıdaki kopyalama adımını yalnızca `.env` yoksa çalıştır. Mevcut `.env` kullanılıyorsa `VITE_DATA_MODE=api` ve API adresini kontrol et.
+
+```powershell
 Copy-Item .env.example .env
 npm.cmd run dev
 ```
 
-Arayüz `http://localhost:5173` adresinde açılır. Genel Bakış, API bağlantı durumunu, personel sayılarını, İstanbul saatine göre bugünkü vardiya dağılımını ve pazartesi–pazar haftalık dağılımını gösterir. Hızlı işlemler Personel ve Vardiya formlarını veya aylık çizelgeyi açar.
+**Demo modu.** PowerShell’de repo kökünden çalıştır.
+
+```powershell
+$env:VITE_DATA_MODE = 'demo'
+npm.cmd run dev
+```
+
+API moduna dönmek için geliştirme sunucusunu durdur, bu oturumda `Remove-Item Env:VITE_DATA_MODE` çalıştır ve sunucuyu yeniden başlat. Modu kalıcı olarak seçmek için yerel `.env` dosyasında ilgili değeri kullan.
+
+Arayüz `http://localhost:5173` adresinde açılır. Genel Bakış, seçilen moda göre API bağlantı durumunu veya **Demo Modu** göstergesini, personel sayılarını, İstanbul saatine göre bugünkü vardiya dağılımını ve pazartesi–pazar haftalık dağılımını gösterir. Hızlı işlemler Personel ve Vardiya formlarını veya aylık çizelgeyi açar.
+
+Demo ilk açılışta altı sentetik personel ve o açılışın İstanbul tarihine göre örnek vardiyalar ekler. Veriler tarayıcı profili ve site adresi (protokol, alan adı ve port) bazında saklanır. Sayfa yenilenince düzenlemeler ve silmeler korunur. Bozuk veri veya depolama engeli varsa uygulama hata gösterir ve mevcut veriyi korur. Demoyu sıfırlamak için, demo kayıtlarını silmek istediğinden emin olduktan sonra, tarayıcının geliştirici araçlarında yalnızca ilgili sitenin `shiftcare.demo.v1` LocalStorage anahtarını kaldır ve sayfayı yenile. Demo manuel atamaları eğitim amaçlı taslak olarak kullanır.
 
 | Rota | Sayfa |
 |---|---|
@@ -41,26 +60,27 @@ Arayüz `http://localhost:5173` adresinde açılır. Genel Bakış, API bağlant
 
 `src/services/apiClient.js`, `VITE_API_BASE_URL` adresini kullanır. İstek yollarını `/health` gibi API köküne göre ver. Başarıda `{ data, status, location }` döner. `204` yanıtlarında `data` değeri `null` olur. Backend hatalarında `ApiError` üzerinden durum, hata kodu, mesaj ve varsa alan detaylarına erişilir. `signal` ile istek iptal edilebilir.
 
-Personel özetleri `/nurses?status=all` yanıtından hesaplanır. Aktiflik filtresi API üzerinden, ad-soyad araması seçili listenin üzerinde tarayıcıda çalışır. Vardiya geçmişi olan personel silme isteğinde pasife alınır ve düzenleme formundan yeniden etkinleştirilebilir. Yerel incelemede yalnızca sentetik personel verisi kullan.
+İki mod aynı personel ve vardiya servis sözleşmelerini kullanır. Aktiflik filtresi seçilen veri kaynağında, ad-soyad araması tarayıcıda çalışır. Vardiya geçmişi olan personel silme isteğinde pasife alınır ve düzenleme formundan yeniden etkinleştirilebilir. Her iki modda da yalnızca sentetik personel verisi kullan.
 
-Vardiya çizelgesi ve liste aynı `/shifts` yanıtını kullanır. Ay, personel, tarih ve vardiya türü filtreleri tarayıcıda uygulanır. Çizelgede boş bir hücreden doğrudan atama başlatılabilir. Pasif personelin mevcut vardiyaları görünür ve yeni atama için yalnızca aktif personel seçilebilir.
+Vardiya çizelgesi ve liste aynı vardiya kayıtlarını kullanır. Ay, personel, tarih ve vardiya türü filtreleri tarayıcıda uygulanır. Çizelgede boş bir hücreden doğrudan atama başlatılabilir. Pasif personelin mevcut vardiyaları görünür ve yeni atama için yalnızca aktif personel seçilebilir.
 
 ## Kontroller ve production build
 
 ```powershell
 npm.cmd run lint
 npm.cmd test
+$env:VITE_DATA_MODE = 'demo'
 npm.cmd run build
 npm.cmd run preview
 ```
 
-Derleme çıktısı `dist/` klasöründedir. Önizlemeden önce geliştirme sunucusunu kapat.
+Derleme çıktısı `dist/` klasöründedir. Komutlar demo paketini `http://localhost:4173` adresinde önizler. Yerel API paketi için derlemeden önce `VITE_DATA_MODE=api` ve `VITE_API_BASE_URL` değerlerini ayarla.
 
 ## Canlı yayın yapılandırması
 
-Netlify, [netlify.toml](netlify.toml) üzerinden Node.js 22.18.0 ile `npm run build` çalıştırır ve `dist/` klasörünü yayımlar. [SPA yönlendirme kuralı](public/_redirects) derlemede `dist/_redirects` olarak kopyalanır. Böylece `/overview`, `/nurses` ve `/shifts` doğrudan açıldığında veya yenilendiğinde `index.html` üzerinden çalışır.
+Netlify, Node.js 22.18.0 ve `VITE_DATA_MODE=demo` ile `npm run build` çalıştırır ve `dist/` klasörünü yayımlar. Derlemede `dist/_redirects` olarak kopyalanan SPA kuralı `/overview`, `/nurses` ve `/shifts` rotalarının doğrudan açılmasını ve yenilenmesini sağlar. [Netlify yapılandırması](netlify.toml) · [SPA yönlendirme kuralı](public/_redirects) · [Netlify Vite rehberi](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/)
 
-Production build ortamında `VITE_API_BASE_URL` değerini erişilebilir HTTPS demo API’sinin `/api/v1` ile biten tam adresine ayarla. `.env.example` yerel geliştirme değerini içerir. Vite bu değişkeni build sırasında tarayıcı paketine ekler. Değiştiğinde yeniden derle ve bağlantı bilgileri veya parola gibi sırları `VITE_` değişkenlerinde saklama. Backend’in CORS ayarında canlı frontend origin’ine izin verilmelidir.
+Canlı eğitim demosu yalnızca statik frontend paketini kullanır. Express ve PostgreSQL yerel API modu için kullanılır.
 
 ## Teslim ekran görüntüleri
 
